@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ada Gadji – Portfolio data science</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF1F4;--surface:#fff;--ink:#16233B;--muted:#4F5D75;--green:#0A7A47;--sun:#E3A700;--line:#D3DAE3;--soft:#E4F2EA;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1726;--surface:#17233A;--ink:#EAF0F8;--muted:#A5B2C7;--green:#3DD598;--sun:#F2C037;--line:#2A3956;--soft:#16352F}}
+:root[data-theme="dark"]{--bg:#0F1726;--surface:#17233A;--ink:#EAF0F8;--muted:#A5B2C7;--green:#3DD598;--sun:#F2C037;--line:#2A3956;--soft:#16352F}
+*{box-sizing:border-box}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Source Serif 4",Georgia,serif}
+h1,h2,h3,.sans,button,.tab{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif}
+a{color:var(--green)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.logo{font:800 18px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.logo i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--sun);margin-right:8px}
+[role=tablist]{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tab{appearance:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font-size:16px;font-weight:600;padding:18px 12px 12px;cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--green)}
+main{padding:48px 0 72px;min-height:70vh}
+[role=tabpanel][hidden]{display:none}
+[role=tabpanel]{animation:in .25s ease-out}
+@keyframes in{from{opacity:0}to{opacity:1}}
+h1{font-size:clamp(40px,7.5vw,76px);line-height:1.02;font-weight:800;letter-spacing:-.02em;margin:0 0 20px}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:700;margin:0 0 8px;letter-spacing:-.01em}
+h3{font-size:21px;line-height:1.25;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 32px;max-width:60ch}
+.lead{font-size:clamp(19px,2.4vw,23px);color:var(--muted);max-width:36em;margin:0 0 28px}
+.badge{display:inline-flex;gap:10px;align-items:center;background:var(--soft);border:1px solid var(--green);color:var(--ink);padding:8px 16px;border-radius:999px;font:600 15px "Bricolage Grotesque",sans-serif;margin-bottom:22px}
+.badge::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font:600 16px "Bricolage Grotesque",sans-serif;padding:13px 22px;border-radius:8px;border:2px solid var(--ink);color:var(--ink);background:none;text-decoration:none;cursor:pointer}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-top:48px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.stats div{padding:18px 20px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:800 30px/1.1 "Bricolage Grotesque",sans-serif;color:var(--green)}
+.stats span{font-size:15px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1.1fr 1fr;gap:44px}
+.prose p{margin:0 0 1em;max-width:62ch}
+.timeline{list-style:none;margin:0;padding:0 0 0 28px;border-left:3px solid var(--line)}
+.timeline li{position:relative;padding:0 0 30px 12px}
+.timeline li::before{content:"";position:absolute;left:-39px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--green)}
+.timeline li.next::before{background:var(--sun);border-color:var(--sun)}
+.when{font:600 15px "Bricolage Grotesque",sans-serif;color:var(--green)}
+.next .when{color:var(--sun)}
+.timeline p{margin:4px 0 0;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin-bottom:18px}
+.card header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-bottom:12px}
+.card .org{color:var(--muted);font-size:16px}
+.card .when{white-space:nowrap}
+.card ul{margin:12px 0 0;padding-left:20px}
+.card li{margin-bottom:6px}
+.card.feat{border-left:6px solid var(--green)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{font:600 14px "Bricolage Grotesque",sans-serif;padding:4px 12px;border-radius:999px;border:1.5px solid var(--green);color:var(--green)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{font:600 15px "Bricolage Grotesque",sans-serif;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+summary{cursor:pointer;font:600 16px "Bricolage Grotesque",sans-serif;color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.grid .card{margin:0}
+.grid h3{margin-bottom:12px}
+.grid .tags{margin-top:0}
+.contact-list{display:grid;gap:14px;margin:0 0 32px;padding:0;list-style:none}
+.contact-list li{display:flex;gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px}
+.contact-list .k{font:600 16px "Bricolage Grotesque",sans-serif;color:var(--muted);min-width:110px}
+.goal{background:var(--ink);color:var(--bg);border-radius:14px;padding:30px 32px}
+.goal h3{color:var(--bg)}
+.goal p{margin:6px 0 0;max-width:58ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:18px 0 4px}
+.figs.one{grid-template-columns:minmax(0,520px)}
+figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure img{display:block;width:100%;height:220px;object-fit:contain;background:#fff;padding:6px}
+figure a:hover img{opacity:.85}
+figcaption{font:14px/1.4 "Bricolage Grotesque",sans-serif;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line);background:var(--surface)}
+.proof{margin:16px 0 0}
+.mini{margin:0;color:var(--muted)}
+button.tag.skill{background:none;cursor:pointer}
+button.tag.skill:hover{background:var(--soft)}
+button.tag.skill span{display:inline-block;min-width:1.4em;margin-left:4px;padding:0 5px;border-radius:999px;background:var(--green);color:var(--surface);font-size:12px;text-align:center}
+.tag.plain{border-color:var(--line);color:var(--muted)}
+.skillbar{background:var(--soft);border:1px solid var(--green);border-radius:10px;padding:10px 14px;margin:0 0 20px;font:600 15px "Bricolage Grotesque",sans-serif}
+.skillbar button{margin-left:8px;font:600 14px "Bricolage Grotesque",sans-serif;border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}
+.empty{color:var(--muted)}
+.role{font:600 clamp(17px,2.2vw,20px) "Bricolage Grotesque",sans-serif;color:var(--green);margin:-8px 0 14px}
+.h2home{font-size:clamp(24px,3vw,30px);margin:56px 0 18px}
+.proofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.pcard{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);padding-bottom:16px;transition:transform .15s,border-color .15s}
+.pcard:hover{transform:translateY(-3px);border-color:var(--green)}
+.pcard img{width:100%;height:170px;object-fit:cover;object-position:top;background:#fff;border-bottom:1px solid var(--line);margin-bottom:6px}
+.pcard .kind,.pcard strong,.pcard .txt,.pcard .go{padding:0 18px}
+.pcard .kind{font:600 13px "Bricolage Grotesque",sans-serif;color:var(--muted)}
+.pcard strong{font:700 19px/1.25 "Bricolage Grotesque",sans-serif}
+.pcard .txt{font-size:15px;color:var(--muted);flex:1}
+.pcard .go{font:600 15px "Bricolage Grotesque",sans-serif;color:var(--green)}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.pillars .card{margin:0}
+.pillars p{margin:0 0 12px;color:var(--muted);font-size:16px}
+.pillars .tags{margin-top:0}
+.hint{color:var(--muted);font-size:15px;margin:14px 0 0}
+footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:15px}
+@media (max-width:720px){
+  .cols{grid-template-columns:1fr;gap:28px}
+  .stats div{border-right:0;border-bottom:1px solid var(--line)}
+  .logo{display:none}
+  .contact-list li{flex-direction:column;gap:2px}
+  main{padding-top:32px}
+}
+@media print{header.top,.filters,footer{display:none}[role=tabpanel]{display:block!important;margin-bottom:32px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <div class="logo"><i></i>Ada Gadji</div>
+    <div role="tablist" aria-label="Sections du portfolio">
+      <button class="tab" role="tab" id="t-accueil" aria-controls="accueil">Accueil</button>
+      <button class="tab" role="tab" id="t-parcours" aria-controls="parcours">Parcours</button>
+      <button class="tab" role="tab" id="t-experiences" aria-controls="experiences">Expériences</button>
+      <button class="tab" role="tab" id="t-projets" aria-controls="projets">Projets</button>
+      <button class="tab" role="tab" id="t-competences" aria-controls="competences">Compétences</button>
+      <button class="tab" role="tab" id="t-contact" aria-controls="contact">Contact</button>
+    </div>
+  </div>
+</header>
+
+<main><div class="wrap">
+
+<section role="tabpanel" id="accueil" aria-labelledby="t-accueil">
+  <div class="badge">Recherche un stage de 3 mois en data science à partir du 22 mars 2027</div>
+  <h1>Ada Gadji</h1>
+  <p class="role">Étudiant en BUT 3 Science des données · statistique, R, Python, SQL</p>
+  <p class="lead">Je transforme des données publiques ou métier en analyses vérifiées et en outils que d’autres peuvent utiliser. Mes applications et mes rapports sont en ligne : vous pouvez tout vérifier.</p>
+  <div class="btns">
+    <button class="btn main" data-go="projets">Voir mes projets</button>
+    <a class="btn" href="https://adagadji.shinyapps.io/attractivite-carcassonne/" target="_blank" rel="noopener">Tester mon application de stage</a>
+    <button class="btn" data-go="contact">Me contacter</button>
+  </div>
+  <div class="stats">
+    <div><b>2</b><span>applications R Shiny en ligne</span></div>
+    <div><b>5</b><span>rapports complets à lire en ligne</span></div>
+    <div><b>7</b><span>modèles de machine learning comparés</span></div>
+    <div><b>83</b><span>communes analysées pendant mon stage</span></div>
+  </div>
+
+  <h2 class="h2home">Mes preuves en un clic</h2>
+  <div class="proofs">
+    <a class="pcard" href="https://adagadji.shinyapps.io/attractivite-carcassonne/" target="_blank" rel="noopener">
+      <img src="img/stage-synthese.jpg" alt="Synthèse des résultats du stage à la mairie" loading="lazy">
+      <span class="kind">Application en ligne · stage</span>
+      <strong>Attractivité des communes de l’agglo de Carcassonne</strong>
+      <span class="txt">Prix, logements, impôts locaux et déménagements dans une application R Shiny remise à la mairie.</span>
+      <span class="go">Ouvrir l’application →</span>
+    </a>
+    <a class="pcard" href="https://datacente.shinyapps.io/eau-datacenters-sae501/" target="_blank" rel="noopener">
+      <img src="img/datacenters-carte.jpg" alt="Carte des départements où l’eau des data centers entre en concurrence" loading="lazy">
+      <span class="kind">Application en ligne · projet</span>
+      <strong>Data centers, IA et eau</strong>
+      <span class="txt">Où l’eau des data centers peut entrer en concurrence avec les autres usages, avec des hypothèses à faire varier.</span>
+      <span class="go">Ouvrir l’application →</span>
+    </a>
+    <a class="pcard" href="rapports/rapport-kebabs-lyon.pdf" target="_blank" rel="noopener">
+      <img src="img/kebab-carte.jpg" alt="Carte de chaleur des kebabs à Lyon" loading="lazy">
+      <span class="kind">Rapport · étude statistique</span>
+      <strong>Où s’installent les kebabs à Lyon ?</strong>
+      <span class="txt">512 quartiers, tests statistiques, régression logistique et forêt aléatoire.</span>
+      <span class="go">Lire le rapport →</span>
+    </a>
+  </div>
+
+  <h2 class="h2home">Ce que je sais faire</h2>
+  <div class="pillars">
+    <div class="card"><h3>Analyser</h3><p>Tester une idée avec les bons outils statistiques avant de l’affirmer.</p>
+      <div class="tags"><button type="button" class="tag skill" data-skill="anova">ANOVA</button><button type="button" class="tag skill" data-skill="regression">Régression</button><button type="button" class="tag skill" data-skill="acp">ACP</button><button type="button" class="tag skill" data-skill="kmeans">K-means</button></div></div>
+    <div class="card"><h3>Prédire</h3><p>Comparer plusieurs modèles et garder celui qui marche vraiment sur de nouvelles données.</p>
+      <div class="tags"><button type="button" class="tag skill" data-skill="logistique">Régression logistique</button><button type="button" class="tag skill" data-skill="foret">Forêt aléatoire</button><button type="button" class="tag skill" data-skill="cv">Validation croisée</button></div></div>
+    <div class="card"><h3>Rendre utile</h3><p>Livrer des données propres et des outils simples à utiliser : applications, bases de données, rapports.</p>
+      <div class="tags"><button type="button" class="tag skill" data-skill="shiny">R Shiny</button><button type="button" class="tag skill" data-skill="sql">SQL</button><button type="button" class="tag skill" data-skill="python">Python</button><button type="button" class="tag skill" data-skill="qualite">Qualité des données</button></div></div>
+  </div>
+  <p class="hint">Astuce : cliquez sur une compétence pour voir les projets où je l’ai utilisée.</p>
+</section>
+
+<section role="tabpanel" id="parcours" aria-labelledby="t-parcours" hidden>
+  <h2>Parcours</h2>
+  <p class="sub">Du Sénégal à Carcassonne, avec un même fil conducteur : les mathématiques et l’informatique au service de la décision.</p>
+  <div class="cols">
+    <div class="prose">
+      <p>Ma passion pour les mathématiques et l’informatique vient de mes grands frères. Ils prenaient un vrai plaisir à résoudre des problèmes et utilisaient leur ordinateur pour visualiser des données et gérer des bases de données.</p>
+      <p>Après mon bac scientifique à Dakar, je suis venu en France étudier la science des données. C’est un domaine essentiel pour aider les entreprises et les institutions à prendre de bonnes décisions.</p>
+      <p>Aujourd’hui, mon objectif est de gagner en expérience professionnelle, de découvrir de nouvelles thématiques, puis de poursuivre en Master de science des données, idéalement en alternance.</p>
+    </div>
+    <ol class="timeline">
+      <li><span class="when">2023 – 2024</span><h3>Baccalauréat en sciences expérimentales (S2)</h3><p>Lycée Seydina Limamou Laye, Dakar, Sénégal. Mathématiques, sciences physiques, SVT.</p></li>
+      <li><span class="when">Depuis 2024</span><h3>BUT 3 Science des données</h3><p>IUT Perpignan, antenne de Carcassonne. Parcours Exploration et Modélisation Statistique (EMS).</p></li>
+      <li><span class="when">Avril – juin 2026</span><h3>Stage Data Analyst à la mairie de Carcassonne</h3><p>Analyse des dynamiques résidentielles.</p></li>
+      <li class="next"><span class="when">À partir du 22 mars 2027</span><h3>Stage de 3 mois en data science</h3><p>Puis Master de science des données, en alternance si possible.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section role="tabpanel" id="experiences" aria-labelledby="t-experiences" hidden>
+  <h2>Expériences</h2>
+  <p class="sub">Mon stage professionnel, avec ses résultats et les preuves : graphiques, rapport et application.</p>
+  <article class="card feat">
+    <header>
+      <div><h3>Stage Data Analyst : analyse des dynamiques résidentielles</h3><span class="org">Mairie de Carcassonne, Direction générale</span></div>
+      <span class="when">Avril – juin 2026</span>
+    </header>
+    <p style="margin:0;color:var(--muted)">Question posée par la collectivité : les habitants quittent-ils vraiment Carcassonne, ou s’installent-ils surtout dans les communes voisines ?</p>
+    <ul>
+      <li>Intégration de 3 sources publiques hétérogènes (DVF, INSEE, DGFIP) : 83 communes, environ 8 000 transactions, 50 000 flux migratoires.</li>
+      <li>Construction d’une base de données structurée et exportable (MCD, jointures multi-sources).</li>
+      <li>Création d’un indice composite d’attractivité territoriale (ACP, K-means).</li>
+      <li>Développement d’une application R/Shiny (5 onglets, carte Leaflet) remise à la collectivité pour son suivi annuel, et désormais en ligne.</li>
+      <li>Validation des résultats : ANOVA avec comparaisons de Bonferroni, test du Chi², régression stepwise avec contrôle des résidus.</li>
+    </ul>
+    <div class="figs">
+      <figure><a href="img/stage-synthese.jpg" target="_blank" rel="noopener"><img src="img/stage-synthese.jpg" alt="Synthèse visuelle des résultats du stage : dynamiques résidentielles et attractivité" loading="lazy"></a><figcaption>Synthèse visuelle des résultats (figure 23 du rapport).</figcaption></figure>
+      <figure><a href="img/stage-kmeans.jpg" target="_blank" rel="noopener"><img src="img/stage-kmeans.jpg" alt="Classification K-means des communes sur le plan de l’ACP" loading="lazy"></a><figcaption>Les communes classées en profils (ACP puis K-means).</figcaption></figure>
+    </div>
+    <details>
+      <summary>Principaux constats</summary>
+      <p style="margin:12px 0 0">Les habitants se redistribuent vers la première couronne autour de Carcassonne : c’est une tendance de fond, mais ce n’est pas une fuite du centre-ville. Les prix de l’immobilier baissent quand on s’éloigne de la ville (différence confirmée par l’ANOVA). Les impôts locaux n’expliquent qu’une petite partie de l’attractivité (R² ajusté = 0,15). L’ACP et le K-means classent les 83 communes en 3 profils.</p>
+    </details>
+    <p class="btns proof"><a class="btn main" href="https://adagadji.shinyapps.io/attractivite-carcassonne/" target="_blank" rel="noopener">Ouvrir l’application Shiny du stage</a><a class="btn" href="rapports/rapport-stage-mairie-carcassonne.pdf" target="_blank" rel="noopener">Lire le rapport de stage (PDF)</a></p>
+    <div class="tags"></div>
+  </article>
+</section>
+
+<section role="tabpanel" id="projets" aria-labelledby="t-projets" hidden>
+  <h2>Projets</h2>
+  <p class="sub">Chaque projet avec ses graphiques et son rapport complet. Cliquez sur une compétence pour voir où je l’ai utilisée.</p>
+  <div class="filters" role="group" aria-label="Filtrer par thème">
+    <button aria-pressed="true" data-f="all">Tous</button>
+    <button aria-pressed="false" data-f="stats">Statistiques</button>
+    <button aria-pressed="false" data-f="ml">Machine learning</button>
+    <button aria-pressed="false" data-f="bdd">Bases de données</button>
+    <button aria-pressed="false" data-f="carto">Cartographie</button>
+  </div>
+  <p class="skillbar" id="skillbar" hidden><span id="skilltxt"></span> <button type="button" id="skillclear">Afficher tous les projets</button></p>
+  <p class="empty" id="empty" hidden>Aucun projet ne correspond.</p>
+
+  <article class="card" data-cat="stats carto" data-skills="r shiny sql acp kmeans anova regression qualite carto">
+    <header><div><h3>Stage à la mairie : attractivité des communes</h3><span class="org">Stage Data Analyst, Mairie de Carcassonne</span></div><span class="when">Avril – juin 2026</span></header>
+    <p class="mini">83 communes, 3 sources publiques, un indice d’attractivité et une application R Shiny remise à la collectivité.</p>
+    <p class="btns proof"><a class="btn main" href="https://adagadji.shinyapps.io/attractivite-carcassonne/" target="_blank" rel="noopener">Ouvrir l’application Shiny</a><button class="btn" data-go="experiences">Voir le détail du stage</button><a class="btn" href="rapports/rapport-stage-mairie-carcassonne.pdf" target="_blank" rel="noopener">Rapport (PDF)</a></p>
+    <div class="tags"></div>
+  </article>
+
+  <article class="card" data-cat="stats ml carto" data-skills="r quarto spearman logistique foret cv carto">
+    <header><div><h3>Où s’installent les kebabs à Lyon ?</h3><span class="org">SAÉ 5.01, étude statistique, groupe de 3</span></div><span class="when">Déc. 2026</span></header>
+    <ul>
+      <li>137 établissements de la base Sirene (Insee) croisés avec les 512 quartiers IRIS de la Métropole : population, âge, revenus, pauvreté, gares et métro.</li>
+      <li>Cartes de chaleur, corrélations de Spearman avec correction de Holm, tests binomiaux.</li>
+      <li>Résultat : les kebabs suivent d’abord la population, avec plus d’établissements dans les quartiers jeunes et près du métro (29 % à moins de 300 m d’un arrêt, contre 15 % attendus).</li>
+      <li>Régression logistique et forêt aléatoire validées par commune (AUC ≈ 0,68). Rapport en Quarto.</li>
+    </ul>
+    <div class="figs">
+      <figure><a href="img/kebab-carte.jpg" target="_blank" rel="noopener"><img src="img/kebab-carte.jpg" alt="Carte de chaleur de la concentration des kebabs à Lyon" loading="lazy"></a><figcaption>Où se concentrent les kebabs (carte de chaleur).</figcaption></figure>
+      <figure><a href="img/kebab-roc.jpg" target="_blank" rel="noopener"><img src="img/kebab-roc.jpg" alt="Courbes ROC et importance des variables des modèles de prédiction" loading="lazy"></a><figcaption>Courbes ROC des deux modèles et variables les plus utiles.</figcaption></figure>
+    </div>
+    <p class="btns proof"><a class="btn main" href="rapports/rapport-kebabs-lyon.pdf" target="_blank" rel="noopener">Lire le rapport (PDF)</a></p>
+    <div class="tags"></div>
+  </article>
+
+  <article class="card" data-cat="stats ml" data-skills="r caret cv foret regression bootstrap">
+    <header><div><h3>Prédire la progression du diabète</h3><span class="org">SAÉ 5.03, data mining, groupe de 3</span></div><span class="when">2026</span></header>
+    <ul>
+      <li>Jeu de données Diabetes : 442 patients, 10 mesures cliniques (âge, IMC, pression artérielle, mesures sanguines).</li>
+      <li>Exploration, détection des anomalies, bootstrap et sélection des variables (LASSO, forêt aléatoire).</li>
+      <li>7 modèles comparés sous R/caret (régression linéaire, elastic net, k-NN, arbre CART, forêt aléatoire, boosting, SVM), avec validation croisée et recherche des meilleurs paramètres, puis prédiction sur des données de test.</li>
+    </ul>
+    <div class="figs">
+      <figure><a href="img/diabete-modeles.jpg" target="_blank" rel="noopener"><img src="img/diabete-modeles.jpg" alt="Comparaison du RMSE des modèles en validation croisée" loading="lazy"></a><figcaption>Erreur (RMSE) de chaque modèle en validation croisée.</figcaption></figure>
+      <figure><a href="img/diabete-variables.jpg" target="_blank" rel="noopener"><img src="img/diabete-variables.jpg" alt="Sélection des variables par LASSO et importance dans la forêt aléatoire" loading="lazy"></a><figcaption>Sélection des variables : LASSO et forêt aléatoire.</figcaption></figure>
+    </div>
+    <p class="btns proof"><a class="btn main" href="rapports/rapport-diabete-data-mining.pdf" target="_blank" rel="noopener">Lire le rapport et le code (PDF)</a></p>
+    <div class="tags"></div>
+  </article>
+
+  <article class="card" data-cat="stats bdd carto" data-skills="r shiny acp series regression qualite carto">
+    <header><div><h3>Data centers, IA et eau</h3><span class="org">Projet universitaire, groupe de 3</span></div><span class="when">Sept. – déc. 2026</span></header>
+    <ul>
+      <li>Question : où et quand l’eau des data centers entre-t-elle en concurrence avec les autres usages ?</li>
+      <li>Collecte et nettoyage de données de plusieurs sources (Banque mondiale, AQUASTAT, Ember, OpenStreetMap, VigiEau).</li>
+      <li>Estimation de l’eau utilisée par pays (6 239 sites, 135 pays), ACP et classification des pays puis des départements.</li>
+      <li>Prévisions validées hors échantillon, avec intervalle à 95 %.</li>
+      <li>Application R Shiny en ligne pour explorer les résultats et faire varier les hypothèses.</li>
+    </ul>
+    <div class="figs">
+      <figure><a href="img/datacenters-carte.jpg" target="_blank" rel="noopener"><img src="img/datacenters-carte.jpg" alt="Carte des départements où l’eau des data centers peut entrer en concurrence avec d’autres usages" loading="lazy"></a><figcaption>Départements où l’eau des data centers peut entrer en concurrence avec d’autres usages.</figcaption></figure>
+      <figure><a href="img/datacenters-prevision.jpg" target="_blank" rel="noopener"><img src="img/datacenters-prevision.jpg" alt="Prévision de l’électricité mondiale des data centers comparée aux scénarios de l’AIE" loading="lazy"></a><figcaption>Nos prévisions comparées aux scénarios de l’AIE.</figcaption></figure>
+    </div>
+    <p class="btns proof"><a class="btn main" href="https://datacente.shinyapps.io/eau-datacenters-sae501/" target="_blank" rel="noopener">Ouvrir l’application Shiny</a><a class="btn" href="rapports/rapport-datacenters-eau.pdf" target="_blank" rel="noopener">Rapport (PDF)</a></p>
+    <div class="tags"></div>
+  </article>
+
+  <article class="card" data-cat="bdd" data-skills="python sql mongodb tests qualite">
+    <header><div><h3>Outil ETL entre PostgreSQL et MongoDB</h3><span class="org">SAÉ 5.02, bases de données, groupe de 3</span></div><span class="when">2026</span></header>
+    <ul>
+      <li>Données publiques Stack Exchange en XML : utilisateurs, posts, commentaires, tags (environ 20 000 lignes).</li>
+      <li>Un modèle relationnel (5 tables) et un modèle documentaire (3 collections), avec des choix expliqués.</li>
+      <li>Outil Python qui fait 4 migrations entre XML, PostgreSQL et MongoDB, et qui vérifie la base cible après chaque migration. Fichier de tests automatiques.</li>
+    </ul>
+    <div class="figs one">
+      <figure><a href="img/etl-validation.jpg" target="_blank" rel="noopener"><img src="img/etl-validation.jpg" alt="Sortie du programme de migration avec les contrôles validés" loading="lazy"></a><figcaption>Contrôle automatique après une migration : tous les tests passent.</figcaption></figure>
+    </div>
+    <p class="btns proof"><a class="btn main" href="rapports/rapport-etl-postgresql-mongodb.pdf" target="_blank" rel="noopener">Lire le rapport (PDF)</a></p>
+    <div class="tags"></div>
+  </article>
+
+  <article class="card" data-cat="bdd" data-skills="sql arduino">
+    <header><div><h3>Collecte automatisée de données environnementales</h3><span class="org">Projet universitaire, système IoT</span></div><span class="when">Nov. 2025 – janv. 2026</span></header>
+    <ul>
+      <li>Conception d’un système IoT avec capteurs de température et de pression sur Arduino.</li>
+      <li>Transmission des données par Bluetooth vers une application mobile.</li>
+      <li>Stockage dans une base MySQL via des scripts PHP, suivi des données en temps réel.</li>
+    </ul>
+    <div class="tags"></div>
+  </article>
+
+  <article class="card" data-cat="stats carto" data-skills="reporting">
+    <header><div><h3>Études statistiques sur les satellites et les constellations</h3><span class="org">Projet universitaire</span></div><span class="when">Févr. – mai 2025</span></header>
+    <ul>
+      <li>Études statistiques sur la performance et la couverture des satellites.</li>
+      <li>Reporting automatisé : automatisation de la collecte et de la présentation des données.</li>
+      <li>Graphiques et cartes interactives pour simplifier l’analyse.</li>
+    </ul>
+    <div class="tags"></div>
+  </article>
+</section>
+
+<section role="tabpanel" id="competences" aria-labelledby="t-competences" hidden>
+  <h2>Compétences</h2>
+  <p class="sub">Cliquez sur une compétence pour voir les projets où je l’ai utilisée, avec leurs preuves.</p>
+  <div class="grid" id="skillgrid"></div>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><h3>Langues</h3><div class="tags"><span class="tag">Français</span><span class="tag">Anglais</span></div></div>
+    <div class="card"><h3>Atouts</h3><div class="tags"><span class="tag">Gestion du temps</span><span class="tag">Communication</span><span class="tag">Travail en équipe</span></div></div>
+  </div>
+</section>
+
+<section role="tabpanel" id="contact" aria-labelledby="t-contact" hidden>
+  <h2>Contact</h2>
+  <p class="sub">Je réponds volontiers aux propositions de stage et d’alternance.</p>
+  <ul class="contact-list">
+    <li><span class="k">E-mail</span><a href="mailto:adamagadji1234@gmail.com">adamagadji1234@gmail.com</a></li>
+    <li><span class="k">Téléphone</span><a href="tel:+33661442867">06 61 44 28 67</a></li>
+    <li><span class="k">Ville</span>Carcassonne, France</li>
+  </ul>
+  <div class="goal">
+    <h3>Ce que je recherche</h3>
+    <p>Un stage de 3 mois en data science à partir du 22 mars 2027, puis un Master de science des données en alternance. Mon but : devenir data scientist et aider à la décision.</p>
+  </div>
+</section>
+
+</div></main>
+<footer><div class="wrap">Ada Gadji · BUT 3 Science des données, IUT de Carcassonne</div></footer>
+
+<script>
+(function(){
+  var SKILLS = {
+    r:{l:'R',g:'Langages et outils'}, python:{l:'Python',g:'Langages et outils'}, sql:{l:'SQL (PostgreSQL, MySQL)',g:'Langages et outils'},
+    mongodb:{l:'MongoDB',g:'Langages et outils'}, shiny:{l:'R Shiny',g:'Langages et outils'}, quarto:{l:'Quarto',g:'Langages et outils'},
+    caret:{l:'caret',g:'Langages et outils'}, arduino:{l:'Arduino',g:'Langages et outils'},
+    anova:{l:'ANOVA et post-hoc',g:'Statistiques'}, regression:{l:'Régression linéaire',g:'Statistiques'},
+    spearman:{l:'Corrélations et tests',g:'Statistiques'}, acp:{l:'ACP',g:'Statistiques'}, kmeans:{l:'K-means',g:'Statistiques'},
+    series:{l:'Séries temporelles et prévision',g:'Statistiques'}, bootstrap:{l:'Bootstrap',g:'Statistiques'},
+    logistique:{l:'Régression logistique',g:'Machine learning'}, foret:{l:'Forêt aléatoire',g:'Machine learning'},
+    cv:{l:'Validation croisée',g:'Machine learning'},
+    qualite:{l:'Qualité des données',g:'Données'}, carto:{l:'Cartographie',g:'Données'}, tests:{l:'Tests automatiques',g:'Données'},
+    reporting:{l:'Reporting automatisé',g:'Données'}
+  };
+  var OTHER = {'Langages et outils':['SAS','Excel','Power BI','ArcGIS','Neo4j','Access','Keras (bases)']};
+
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var ids=tabs.map(function(t){return t.getAttribute('aria-controls')});
+  function show(id,focus){
+    if(ids.indexOf(id)<0)id='accueil';
+    tabs.forEach(function(t){
+      var on=t.getAttribute('aria-controls')===id;
+      t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+      if(on){t.scrollIntoView({block:'nearest',inline:'center'});if(focus)t.focus()}
+    });
+    try{if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}catch(e){}
+    window.scrollTo(0,0);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(ids[i])});
+    t.addEventListener('keydown',function(e){
+      var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;
+      if(n===null)return;e.preventDefault();show(ids[(n+ids.length)%ids.length],true);
+    });
+  });
+
+  var cards=[].slice.call(document.querySelectorAll('#projets .card'));
+  function used(k){return cards.filter(function(c){return (' '+c.getAttribute('data-skills')+' ').indexOf(' '+k+' ')>-1})}
+  function chip(k){return '<button type="button" class="tag skill" data-skill="'+k+'">'+SKILLS[k].l+' <span>'+used(k).length+'</span></button>'}
+
+  // étiquettes cliquables dans chaque projet
+  cards.forEach(function(c){
+    c.querySelector('.tags').innerHTML=c.getAttribute('data-skills').split(' ').filter(function(k){return SKILLS[k]}).map(chip).join('');
+  });
+  var stageTags=document.querySelector('#experiences .tags');
+  stageTags.innerHTML='r shiny sql acp kmeans anova regression qualite carto'.split(' ').map(chip).join('');
+
+  // grille des compétences
+  var groups={};
+  Object.keys(SKILLS).forEach(function(k){(groups[SKILLS[k].g]=groups[SKILLS[k].g]||[]).push(k)});
+  document.getElementById('skillgrid').innerHTML=Object.keys(groups).map(function(g){
+    var extra=(OTHER[g]||[]).map(function(x){return '<span class="tag plain">'+x+'</span>'}).join('');
+    return '<div class="card"><h3>'+g+'</h3><div class="tags">'+groups[g].map(chip).join('')+extra+'</div></div>';
+  }).join('');
+
+  var fb=[].slice.call(document.querySelectorAll('.filters button'));
+  var bar=document.getElementById('skillbar'), empty=document.getElementById('empty');
+  function filter(fn,label){
+    var n=0;
+    cards.forEach(function(c){var ok=fn(c);c.hidden=!ok;if(ok)n++});
+    empty.hidden=n>0;
+    bar.hidden=!label;
+    if(label)document.getElementById('skilltxt').textContent=n+(n>1?' projets utilisent ':' projet utilise ')+label+' :';
+  }
+  function resetButtons(f){fb.forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-f')===f)})}
+  fb.forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=b.getAttribute('data-f');resetButtons(f);
+      filter(function(c){return f==='all'||c.getAttribute('data-cat').indexOf(f)>-1},null);
+    });
+  });
+  document.getElementById('skillclear').addEventListener('click',function(){resetButtons('all');filter(function(){return true},null)});
+
+  document.addEventListener('click',function(e){
+    var s=e.target.closest('[data-skill]');
+    if(s){
+      var k=s.getAttribute('data-skill');
+      resetButtons('');
+      show('projets');
+      filter(function(c){return used(k).indexOf(c)>-1},SKILLS[k].l);
+      return;
+    }
+    var g=e.target.closest('[data-go]');
+    if(g)show(g.getAttribute('data-go'));
+  });
+
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+  show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
